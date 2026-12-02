@@ -1,0 +1,32 @@
+PIPEIROS — PACOTE 3D CORRIGIDO
+
+Esta atualização corrige a visibilidade dos personagens 3D e substitui o modelo da carretilha de madeira.
+
+PERSONAGENS
+- O jogo escondia a malha `corpo-near` mesmo quando não existia uma malha distante para substituí-la. Isso deixava os personagens invisíveis.
+- A seleção de detalhe/LOD foi corrigida para manter o modelo visível.
+- O culling automático foi desativado nos corpos esqueléticos para evitar sumiços causados pelos limites da animação.
+- O corpo de segurança mantém a posição correta se algum modelo ou animação falhar.
+
+CARRETILHA
+- Modelo novo de madeira clara, aproximadamente 11 polegadas.
+- Furos passantes, duas faces de madeira, eixo/cubo central, tambor e linha enrolada.
+- O nome interno `madeira-11` e o ponto `socket_line_exit` foram mantidos compatíveis com o carregador do jogo.
+
+A PIPA NÃO FOI ALTERADA.
+Nenhuma mudança foi feita no formato, voo, física, vento, tensão, linha, rabiola, combate ou controles da pipa.
+
+INICIAR NO WINDOWS (sem usar BAT)
+1. Extraia o ZIP.
+2. Abra a pasta `Pipeiros_Personagens_Visiveis`.
+3. Na barra de endereço do Explorador, escreva `cmd` e pressione Enter.
+4. No CMD, digite:
+   py -m http.server 8088
+5. Deixe essa janela aberta e acesse no navegador:
+   http://localhost:8088/
+
+PRÉVIA
+O arquivo `PREVIA_CARRETILHA_3D.png` mostra o novo modelo em perspectiva.
+
+OBSERVAÇÃO DE TESTE
+Os arquivos, a sintaxe JavaScript, os modelos GLB e os caminhos HTTP foram verificados. A renderização completa da gameplay ainda deve ser confirmada no navegador do Windows, pois o ambiente de teste não conseguiu inicializar o WebGL do jogo.

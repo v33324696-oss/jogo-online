@@ -1,0 +1,38 @@
+PIPEIROS — MODO ONLINE ATIVADO
+
+O modo online que já estava incluído na compilação foi reativado.
+O cliente usa o servidor WebSocket configurado originalmente no jogo:
+wss://online.hammock.games/v1
+
+RECURSOS QUE JÁ EXISTEM NO CLIENTE
+- Partida pública / procurar pipeiros.
+- Sala privada com código de 6 letras e números.
+- Entrar em sala por código.
+- Escolher mapa da sala.
+- Opção de vizinhos/bots completarem os lugares.
+- Até 8 participantes e rodadas de 4 minutos.
+- Sincronização de estado e física online prevista pelo cliente original.
+
+COMO TESTAR
+1. Extraia a pasta inteira.
+2. Abra o CMD dentro da pasta Pipeiros_Personagens_Visiveis.
+3. Execute: py -m http.server 8088
+4. Abra: http://localhost:8088/
+5. No menu inicial, escolha Online / Jogar online.
+6. No lobby, tente Partida pública ou Sala com amigos > Criar sala.
+
+IMPORTANTE
+- O modo online precisa de internet e de o servidor remoto estar disponível.
+- O servidor online não é um arquivo local dentro deste ZIP; o pacote contém o cliente.
+  Não foi possível verificar a disponibilidade do servidor remoto nesta sessão.
+- O endereço localhost só abre o jogo neste computador. Para jogar com amigos, cada
+  pessoa abre a sua cópia do jogo e entra no mesmo código de sala; a conexão de jogo
+  é feita pelo servidor remoto acima.
+- A opção de sala privada pode estar bloqueada nos controles parentais do jogo.
+  Nesse caso, um responsável deve habilitá-la em Privacidade > Controle dos pais >
+  Salas privadas. Não remova nem altere essa proteção no código.
+- Se aparecer “Sem conexão com o online”, o cliente foi reativado, mas o servidor
+  remoto não respondeu ou não aceitou a origem/conexão. Isso requer acesso ao servidor
+  oficial ou configuração de um backend próprio; não é corrigido apenas pelo ZIP.
+
+A física da pipa, controles, linha e combate não foram modificados nesta atualização.

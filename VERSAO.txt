@@ -1,0 +1,44 @@
+PIPEIROS — CORREÇÃO 3D DOS PERSONAGENS + CARRETILHA
+02/12/2026
+
+O QUE FOI CORRIGIDO NOS PERSONAGENS:
+- Corrigido o LOD: o código escondia a malha `corpo-near` e não havia uma malha `corpo-longe` para substituí-la. Agora a malha próxima continua visível quando não existe variante distante.
+- Desativado o frustum culling automático nos personagens esqueléticos, evitando que a malha suma por causa de limites de animação/bounds incorretos.
+- O personagem fallback recebe posição e rotação antes do retorno antecipado, portanto permanece no local correto caso o GLB ou as animações não carreguem.
+- Quando o modelo GLB é carregado com sucesso, o fallback é ocultado para não sobrepor dois corpos.
+- O modo headless também oculta a cabeça do fallback.
+
+CARRETILHA 3D:
+- Modelo de madeira clara com aproximadamente 29,1 cm de diâmetro (equivalente a 11,46 polegadas).
+- Dois discos/flanges de madeira, cinco furos passantes em cada face, cubo central, eixo, buchas e tambor interno.
+- Linha enrolada em espiral, com material separado chamado `linha` para permitir a cor selecionada pelo jogo.
+- Nó principal `madeira-11` e socket `socket_line_exit`, no formato esperado pelo carregador de carretilhas do jogo.
+- Arquivo instalado em `assets/carretilhas.glb` e cópia mantida em `assets/pipeiros/carretilhas.glb`.
+
+PRESERVADO SEM ALTERAÇÕES DE GAMEPLAY:
+- Pipa e modelo da pipa.
+- Voo, sustentação, vento, linha, tensão e rabiola.
+- Sistema de combate, corte, aparo e regras das partidas.
+- Controles e lógica de gameplay da pipa.
+
+VALIDAÇÕES FEITAS:
+- Sintaxe do JavaScript verificada com `node --check`.
+- GLBs principais conferidos: cabeçalho GLB, tamanho declarado, nós, malhas, skins e clips.
+- Requisições HTTP dos principais arquivos e modelos retornaram 200 OK.
+- Carretilha carregada e renderizada em prévia 3D separada.
+- A gameplay completa ainda precisa ser confirmada no navegador do Windows do usuário.
+
+COMO INICIAR:
+1. Extraia o ZIP.
+2. Abra a pasta `Pipeiros_Personagens_Visiveis`.
+3. Clique na barra de endereço do Explorador, digite `cmd` e pressione Enter.
+4. Execute: py -m http.server 8088
+5. Abra: http://localhost:8088/
+
+
+ATUALIZACAO MODO ONLINE (02/12/2026)
+- Reativada a disponibilidade do modo online no menu.
+- Configurado o endpoint WebSocket esperado pelo cliente: wss://online.hammock.games/v1.
+- Lobby de salas, criação de sala privada, código, entrada por código e matchmaking público já estavam presentes no bundle e agora ficam acessíveis quando permitidos.
+- A disponibilidade do servidor remoto não pôde ser verificada nesta sessão.
+- Esta atualização não modifica a física, a linha, a rabiola nem os controles da pipa.

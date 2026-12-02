@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: o jogo ocupa a tela toda, inclusive ao lado do notch; o HUD usa as áreas seguras
+         (env(safe-area-inset-*), ou --pp-safe-t/r/b/l de src/ui/styles.ts). Sem zoom do usuário: pinça e toque duplo
+         são do jogo. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#8fb6d8" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Pipeiros</title>
+    <!-- Na web (docs/25): "Adicionar à tela inicial" abre em tela cheia e deitado (o manifesto) e o ícone tem nome.
+         Caminhos relativos: o build da web fica em ./; no app, os arquivos só sobram, sem efeito. -->
+    <meta name="description" content="Pipeiros: solte pipa no céu do bairro, dê relo nos vizinhos e corra atrás das voadas. De graça, no navegador." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png" />
+    <link rel="apple-touch-icon" href="icones/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pipeiros" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <style>html,body{background:#8fb6d8;height:100%;margin:0;font-family:system-ui,sans-serif;overflow:hidden}html{overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}#app{position:fixed;inset:0}canvas{display:block}#pp-boot{padding:0 max(16px, env(safe-area-inset-right,0px)) 0 max(16px, env(safe-area-inset-left,0px));color:#18264a;text-align:center;pointer-events:none;justify-content:center;align-items:center;font-size:18px;display:flex;position:fixed;inset:0}#pp-boot.pp-boot-error{z-index:1000;pointer-events:auto;background:#8fb6d8;line-height:1.4}#pp-boot small{opacity:.7;word-break:break-word;margin-top:12px;font-size:12px;display:block}#pp-boot .pp-boot-rating{left:16px;right:16px;bottom:max(16px, env(safe-area-inset-bottom,0px));text-align:left;justify-content:center;align-items:center;gap:9px;font-size:13px;line-height:1.25;display:flex;position:absolute}#pp-boot .pp-boot-rating b{color:#fff;background:#f58220;border-radius:6px;flex:none;justify-content:center;align-items:center;width:30px;height:30px;font-size:16px;display:inline-flex;box-shadow:0 0 0 1.5px #fff}#pp-boot .pp-boot-rating small{opacity:.85;margin:0;font-size:12px;display:block}</style>
+    <script type="module" crossorigin src="./assets/index-CyCRtTtQ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/defineProperty-BbfpZ9Tg.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BWB5Y8PO.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CRIBzc4F.js">
+  </head>
+  <body>
+    <div id="pp-boot">Carregando…<div class="pp-boot-rating" role="img" aria-label="Classificação indicativa: não recomendado para menores de 14 anos. Interação de usuários. Compras on-line."><b>14</b><span>Não recomendado para menores de 14 anos<small>Interação de usuários · Compras on-line</small></span></div></div>
+    <div id="app"></div>
+    <script>
+      // Se o jogo nem chegar a desenhar (WebView antiga sem WebGL 2 ou sem o JavaScript que o build pede), mostra um
+      // aviso em vez da tela azul parada. Depois que o canvas existe, erros são do jogo e ficam no console.
+      (function () {
+        function fail(detail) {
+          var boot = document.getElementById('pp-boot');
+          if (!boot || document.querySelector('#app canvas')) return;
+          boot.className = 'pp-boot-error';
+          boot.innerHTML = '<div>Não deu para abrir o jogo neste aparelho.<br>Atualize o sistema e o navegador ' +
+            '(no Android, o "Android System WebView" na Play Store) e tente de novo.<small></small></div>';
+          boot.querySelector('small').textContent = String(detail || '');
+        }
+        if (!('WebGL2RenderingContext' in window)) fail('Sem WebGL 2');
+        window.addEventListener('error', function (e) { fail(e.message); });
+        // alarme falso (um erro solto antes do canvas, e o jogo abriu mesmo assim): o canvas chegou, o aviso sai
+        var app = document.getElementById('app');
+        var watch = new MutationObserver(function () {
+          if (!app.querySelector('canvas')) return;
+          watch.disconnect();
+          var boot = document.getElementById('pp-boot');
+          if (boot && boot.className) boot.remove();
+        });
+        watch.observe(app, { childList: true, subtree: true });
+      })();
+    </script>
+  </body>
+</html>
